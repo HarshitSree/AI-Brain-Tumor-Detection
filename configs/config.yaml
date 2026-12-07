@@ -1,0 +1,36 @@
+seed: 42
+
+data:
+  raw_dir: "data/raw"
+  processed_dir: "data/processed"
+  image_size: 224
+  classes:
+    - "glioma"
+    - "meningioma"
+    - "notumor"
+    - "pituitary"
+  val_split: 0.15
+  test_split: 0.15
+  use_clahe: true
+  crop_brain: true
+  num_workers: 0
+
+model:
+  backbone: "convnext_tiny" # Options: convnext_tiny, efficientnet_b2, resnet50
+  pretrained: true
+  drop_rate: 0.3
+
+training:
+  epochs: 8
+  batch_size: 32
+  learning_rate: 0.0001
+  weight_decay: 0.01
+  label_smoothing: 0.05
+  early_stopping_patience: 4
+  checkpoint_dir: "checkpoints"
+  output_dir: "outputs"
+
+xai:
+  default_method: "gradcam++" # Options: gradcam, gradcam++, scorecam
+  cam_threshold: 0.50
+  min_box_area_ratio: 0.01
